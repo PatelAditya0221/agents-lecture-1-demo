@@ -15,7 +15,7 @@ export async function runAgent(messages, tools, callModel = callLLM) {
     messages.push(reply);
 
     // No tool asked for? Then this is the answer.
-    if (!reply.tool_calls) {
+    if (!reply.tool_calls || reply.tool_calls.length === 0) {
       return reply.content;
     }
 
